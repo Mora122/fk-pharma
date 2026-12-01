@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#d97706" />
+  <title>F&K Pharma | Your Health, Our Priority</title>
+  <style>
+    :root {
+      --gold: #f4b323;
+      --orange: #d97706;
+      --orange-dark: #a94d05;
+      --ink: #25221e;
+      --muted: #77716a;
+      --cream: #fff9ed;
+      --line: #eee5d6;
+      --white: #fff;
+      --shadow: 0 14px 40px rgba(91, 57, 10, .09);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; color: var(--ink); background: #fff; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+    .topbar { background: #30271d; color: #fff4dd; text-align: center; padding: 9px 16px; font-size: 12px; letter-spacing: .25px; }
+    .topbar strong { color: var(--gold); }
+    header { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.96); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+    .nav { max-width: 1180px; margin: auto; padding: 15px 22px; display: flex; align-items: center; gap: 28px; }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 205px; }
+    .brand-mark { width: 42px; height: 42px; border-radius: 13px; display: grid; place-items: center; color: #fff; font-weight: 900; font-size: 20px; background: linear-gradient(145deg, var(--gold), var(--orange)); box-shadow: 0 7px 16px #d9770638; }
+    .brand-name { font-size: 20px; font-weight: 850; letter-spacing: -.7px; line-height: 1; }
+    .brand-name span { color: var(--orange); }
+    .brand-tag { font-size: 9px; color: var(--muted); letter-spacing: 1.6px; margin-top: 5px; font-weight: 700; }
+    .navlinks { display: flex; gap: 24px; margin-left: auto; color: #5f574e; font-size: 13px; font-weight: 650; }
+    .navlinks a:hover { color: var(--orange); }
+    .nav-actions { display: flex; gap: 10px; align-items: center; }
+    .icon-btn { width: 42px; height: 42px; border: 1px solid var(--line); background: #fff; border-radius: 13px; position: relative; display: grid; place-items: center; color: var(--ink); }
+    .cart-count { position: absolute; right: -5px; top: -5px; min-width: 18px; height: 18px; border-radius: 99px; background: var(--orange); color: #fff; font-size: 10px; display: grid; place-items: center; padding: 0 4px; }
+    .menu-btn { display: none; }
+    .hero-wrap { background: radial-gradient(circle at 85% 20%, #ffe2a2 0, transparent 31%), linear-gradient(110deg, #fff8e9 0%, #fff3d8 55%, #ffedc7 100%); overflow: hidden; }
+    .hero { max-width: 1180px; min-height: 475px; padding: 68px 22px 58px; margin: auto; display: grid; grid-template-columns: 1.08fr .92fr; align-items: center; gap: 28px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; border: 1px solid #f2d69e; background: #fffaf0; color: #9a5a08; padding: 8px 12px; border-radius: 99px; font-size: 11px; font-weight: 800; letter-spacing: .7px; text-transform: uppercase; }
+    .eyebrow i { width: 7px; height: 7px; border-radius: 50%; background: #e49a13; }
+    h1 { font-size: clamp(39px, 5vw, 62px); line-height: 1.04; letter-spacing: -2.7px; margin: 20px 0 17px; max-width: 610px; }
+    h1 span { color: var(--orange); }
+    .hero-copy { color: #6d6254; max-width: 510px; line-height: 1.75; font-size: 15px; }
+    .hero-ctas { display: flex; gap: 12px; margin-top: 28px; flex-wrap: wrap; }
+    .btn { border: 0; border-radius: 12px; padding: 14px 20px; font-size: 13px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; gap: 9px; transition: .2s; }
+    .btn-primary { color: #fff; background: linear-gradient(135deg, #e99b12, #c96506); box-shadow: 0 9px 20px #c9650633; }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 13px 24px #c9650644; }
+    .btn-light { background: #fff; color: #6c4a1b; border: 1px solid #f0dfbf; }
+    .hero-trust { display: flex; align-items: center; gap: 17px; margin-top: 30px; color: #817566; font-size: 11px; font-weight: 650; }
+    .trust-item { display: flex; align-items: center; gap: 6px; }
+    .hero-art { min-height: 330px; position: relative; display: grid; place-items: center; }
+    .hero-circle { width: min(340px, 80vw); height: min(340px, 80vw); border-radius: 50%; background: linear-gradient(145deg, #ffd66c, #e99a20); position: relative; box-shadow: 0 28px 60px #c47c2333; display: grid; place-items: center; }
+    .hero-circle:before { content: ""; position: absolute; inset: 19px; border: 1px solid #fff8d5aa; border-radius: 50%; }
+    .medicine-illustration { position: relative; width: 220px; height: 210px; }
+    .bottle { position: absolute; width: 94px; height: 145px; left: 64px; bottom: 10px; background: linear-gradient(90deg,#f7f5ec,#fff,#e7dfcb); border-radius: 18px 18px 22px 22px; box-shadow: 14px 18px 24px #9a5c1d40; transform: rotate(-7deg); }
+    .bottle:before { content:""; position:absolute; width:55px; height:24px; left:20px; top:-18px; border-radius:7px 7px 2px 2px; background: repeating-linear-gradient(90deg,#fff 0 5px,#d8d0bd 5px 7px); border:1px solid #d4c9b4; }
+    .bottle:after { content:"F&K\\A PHARMA"; white-space:pre; position:absolute; left:10px; right:10px; top:48px; padding:12px 3px; text-align:center; background:#fff1cc; color:#a75a08; font-size:11px; font-weight:900; line-height:1.5; border-radius:7px; }
+    .pill-pack { position:absolute; right:4px; bottom:22px; width:93px; height:112px; border-radius:12px; background:linear-gradient(140deg,#fff,#e9e3d6); transform:rotate(12deg); box-shadow:12px 16px 24px #9a5c1d35; border:1px solid #e6dcc9; }
+    .pill-pack:before { content:""; position:absolute; inset:13px 10px; border-radius:6px; background:linear-gradient(145deg,#ffdda0,#f3a92d); }
+    .pill-pack:after { content:"CARE\\A & WELLNESS"; white-space:pre; position:absolute; top:40px; width:100%; text-align:center; color:#75420b; font-size:9px; line-height:1.5; font-weight:900; }
+    .floating-card { position:absolute; background:#fff; border:1px solid #f3e4c9; box-shadow:var(--shadow); border-radius:13px; padding:12px 15px; font-size:11px; font-weight:800; color:#55432a; }
+    .floating-card small { display:block; color:#94836b; font-weight:600; margin-top:4px; }
+    .float-one { top:38px; right:0; } .float-two { bottom:28px; left:0; }
+    .features { max-width:1180px; margin:-1px auto 0; padding:0 22px; display:grid; grid-template-columns:repeat(4,1fr); gap:12px; position:relative; }
+    .feature { background:#fff; border:1px solid var(--line); border-radius:14px; padding:17px 15px; display:flex; align-items:center; gap:12px; box-shadow:0 8px 22px #5b390a08; }
+    .feature-icon { width:38px; height:38px; flex:0 0 38px; display:grid; place-items:center; border-radius:12px; background:#fff3d9; font-size:18px; }
+    .feature strong { display:block; font-size:12px; } .feature small { color:var(--muted); font-size:10px; display:block; margin-top:4px; }
+    section { max-width:1180px; margin:auto; padding:75px 22px 10px; }
+    .section-head { display:flex; align-items:end; justify-content:space-between; gap:20px; margin-bottom:25px; }
+    .section-kicker { color:var(--orange); text-transform:uppercase; font-size:10px; font-weight:900; letter-spacing:1.5px; }
+    h2 { font-size:31px; letter-spacing:-1.2px; margin:7px 0 0; }
+    .section-sub { color:var(--muted); font-size:13px; margin-top:8px; }
+    .text-link { color:var(--orange); font-size:12px; font-weight:800; }
+    .categories { display:grid; grid-template-columns:repeat(6,1fr); gap:13px; }
+    .category { border:1px solid var(--line); border-radius:16px; padding:19px 10px; text-align:center; background:#fff; transition:.2s; }
+    .category:hover, .category.active { border-color:#e9b34f; background:#fff9ec; transform:translateY(-3px); }
+    .category .cat-icon { width:54px; height:54px; display:grid; place-items:center; border-radius:17px; margin:0 auto 11px; background:#fff1d3; font-size:25px; }
+    .category strong { display:block; font-size:12px; } .category small { display:block; color:#999087; font-size:10px; margin-top:5px; }
+    .shop-toolbar { display:flex; align-items:center; justify-content:space-between; gap:15px; margin:28px 0 17px; }
+    .search { flex:1; max-width:380px; position:relative; }
+    .search input { width:100%; border:1px solid var(--line); border-radius:11px; padding:12px 14px 12px 40px; outline:none; background:#fffdf9; font-size:12px; }
+    .search input:focus { border-color:#e6ae42; box-shadow:0 0 0 3px #f4b32320; }
+    .search span { position:absolute; left:14px; top:10px; color:#a49a8d; }
+    .sort-select { border:1px solid var(--line); border-radius:10px; padding:11px 12px; background:white; color:#6e655a; font-size:11px; }
+    .products { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+    .product { border:1px solid var(--line); border-radius:16px; overflow:hidden; background:#fff; transition:.2s; }
+    .product:hover { transform:translateY(-4px); box-shadow:var(--shadow); }
+    .product-visual { height:175px; display:grid; place-items:center; position:relative; background:linear-gradient(145deg,#fffaf0,#fff0d3); }
+    .product-visual .emoji { font-size:66px; filter:drop-shadow(0 10px 8px #9a6a2630); }
+    .tag { position:absolute; top:12px; left:12px; padding:6px 8px; border-radius:6px; background:#fff; color:#a45b08; font-size:9px; font-weight:900; text-transform:uppercase; }
+    .product-info { padding:15px; }
+    .product-category { color:#b77a24; font-size:9px; font-weight:900; text-transform:uppercase; letter-spacing:.8px; }
+    .product h3 { margin:7px 0 5px; font-size:14px; }
+    .product-desc { color:#928a80; font-size:10px; min-height:30px; line-height:1.5; }
+    .product-bottom { display:flex; align-items:center; justify-content:space-between; margin-top:13px; }
+    .price { font-size:16px; font-weight:900; color:#34291b; }
+    .price small { font-size:9px; color:#9a9085; font-weight:600; }
+    .add-btn { border:0; width:34px; height:34px; border-radius:10px; background:#fff0d2; color:#a95d05; font-size:20px; font-weight:700; }
+    .add-btn:hover { background:var(--orange); color:#fff; }
+    .empty { grid-column:1/-1; padding:35px; text-align:center; color:var(--muted); border:1px dashed var(--line); border-radius:14px; }
+    .promo { margin-top:75px; background:linear-gradient(110deg,#392c1c,#6b4218); color:#fff; border-radius:22px; overflow:hidden; display:grid; grid-template-columns:1.3fr .7fr; align-items:center; padding:38px 44px; position:relative; }
+    .promo:after { content:"+"; position:absolute; right:8%; top:-65px; font-size:260px; color:#ffffff0b; font-weight:200; }
+    .promo .section-kicker { color:#ffca65; }
+    .promo h2 { font-size:29px; max-width:500px; line-height:1.2; }
+    .promo p { color:#e6d4ba; font-size:12px; line-height:1.7; max-width:480px; }
+    .promo .btn { background:var(--gold); color:#422a0b; margin-top:10px; }
+    .promo-art { font-size:100px; text-align:center; filter:drop-shadow(0 15px 15px #0004); z-index:1; }
+    .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:35px; align-items:center; }
+    .about-panel { background:#fff7e8; border-radius:20px; padding:30px; min-height:245px; display:flex; flex-direction:column; justify-content:center; }
+    .about-panel .big-plus { font-size:65px; color:#e4a125; font-weight:200; line-height:1; }
+    .about-panel p { color:#756b5f; font-size:13px; line-height:1.8; }
+    .about-copy p { color:var(--muted); font-size:13px; line-height:1.85; }
+    .about-points { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:20px; }
+    .about-points div { font-size:11px; font-weight:750; color:#5f5140; }
+    .about-points span { color:#d17b0b; margin-right:6px; }
+    .contact { background:#fffaf0; margin-top:75px; padding:45px 22px; }
+    .contact-inner { max-width:1180px; margin:auto; display:grid; grid-template-columns:1fr 1fr; gap:30px; }
+    .contact p { color:var(--muted); font-size:13px; line-height:1.7; }
+    .contact-card { background:#fff; border:1px solid var(--line); padding:22px; border-radius:16px; display:grid; gap:14px; }
+    .contact-row { display:flex; gap:12px; align-items:center; font-size:12px; }
+    .contact-row span { width:34px; height:34px; border-radius:10px; background:#fff1d3; display:grid; place-items:center; }
+    footer { background:#28221a; color:#e9dfd0; padding:28px 22px; }
+    .footer-inner { max-width:1180px; margin:auto; display:flex; justify-content:space-between; gap:20px; align-items:center; font-size:11px; }
+    .footer-inner span { color:#c7b69d; }
+    .cart-drawer { position:fixed; inset:0; z-index:50; background:#1d160f66; display:none; justify-content:flex-end; }
+    .cart-drawer.open { display:flex; }
+    .cart-panel { width:min(420px,100%); background:#fff; height:100%; padding:23px; display:flex; flex-direction:column; box-shadow:-15px 0 40px #0002; }
+    .cart-head { display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--line); padding-bottom:15px; }
+    .cart-head h3 { margin:0; font-size:19px; }
+    .close-cart { border:0; background:#fff3df; border-radius:9px; width:34px; height:34px; font-size:18px; }
+    .cart-items { overflow:auto; flex:1; padding:15px 0; }
+    .cart-item { display:flex; align-items:center; gap:12px; padding:12px 0; border-bottom:1px solid #f3eee5; }
+    .cart-item .mini { width:45px; height:45px; display:grid; place-items:center; background:#fff5e2; border-radius:10px; font-size:23px; }
+    .cart-item-info { flex:1; } .cart-item-info strong { display:block; font-size:12px; } .cart-item-info small { color:var(--muted); font-size:10px; }
+    .qty { display:flex; align-items:center; gap:8px; font-size:12px; }
+    .qty button { border:1px solid var(--line); background:#fff; border-radius:6px; width:23px; height:23px; }
+    .cart-total { border-top:1px solid var(--line); padding-top:16px; }
+    .total-line { display:flex; justify-content:space-between; font-size:14px; font-weight:900; margin-bottom:14px; }
+    .cart-note { color:#8b8175; font-size:10px; line-height:1.5; margin-top:10px; }
+    .toast { position:fixed; bottom:22px; left:50%; transform:translate(-50%,20px); opacity:0; pointer-events:none; background:#30271d; color:white; border-radius:10px; padding:12px 18px; font-size:12px; z-index:70; transition:.25s; }
+    .toast.show { opacity:1; transform:translate(-50%,0); }
+    @media(max-width:900px) { .navlinks { gap:14px; } .products { grid-template-columns:repeat(2,1fr); } .categories { grid-template-columns:repeat(3,1fr); } .features { grid-template-columns:repeat(2,1fr); } }
+    @media(max-width:650px) {
+      .nav { padding:12px 16px; gap:10px; } .brand { min-width:0; margin-right:auto; } .navlinks { display:none; position:absolute; top:69px; left:0; right:0; background:#fff; padding:18px 22px; border-bottom:1px solid var(--line); flex-direction:column; gap:17px; } .navlinks.show { display:flex; } .menu-btn { display:grid; }
+      .hero { grid-template-columns:1fr; padding:48px 20px 25px; text-align:center; } .hero-copy { margin:auto; } .hero-ctas,.hero-trust { justify-content:center; } .hero-art { min-height:290px; } .hero-circle { width:260px; height:260px; } .features { padding:0 16px; gap:8px; } .feature { padding:12px 9px; gap:8px; } .feature-icon { width:32px; height:32px; flex-basis:32px; font-size:15px; } .feature strong { font-size:10px; } .feature small { font-size:9px; }
+      section { padding:58px 16px 0; } .section-head { align-items:start; } h2 { font-size:26px; } .categories { gap:8px; } .category { padding:14px 5px; } .category .cat-icon { width:45px; height:45px; font-size:21px; } .category strong { font-size:10px; } .category small { font-size:9px; } .shop-toolbar { align-items:stretch; flex-direction:column; } .search { max-width:none; } .products { gap:10px; } .product-visual { height:135px; } .product-visual .emoji { font-size:52px; } .product-info { padding:11px; } .product h3 { font-size:12px; } .product-desc { font-size:9px; } .price { font-size:14px; } .promo { margin:55px 16px 0; padding:28px 22px; grid-template-columns:1fr; } .promo-art { display:none; } .about-grid,.contact-inner { grid-template-columns:1fr; } .about-panel { min-height:190px; } .contact { margin-top:55px; } .footer-inner { flex-direction:column; text-align:center; } .float-one { right:-5px; } .float-two { left:-5px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">Your wellness matters. <strong>Shop trusted healthcare essentials</strong> at F&K Pharma.</div>
+  <header>
+    <nav class="nav">
+      <a class="brand" href="#home" aria-label="F and K Pharma home">
+        <div class="brand-mark">F&K</div>
+        <div><div class="brand-name">F&K <span>PHARMA</span></div><div class="brand-tag">HEALTH • CARE • WELLNESS</div></div>
+      </a>
+      <div class="navlinks" id="navlinks">
+        <a href="#home">Home</a><a href="#categories">Categories</a><a href="#shop">Shop</a><a href="#about">About Us</a><a href="#contact">Contact</a>
+      </div>
+      <div class="nav-actions">
+        <button class="icon-btn" id="cartOpen" aria-label="Open shopping cart">🛒<span class="cart-count" id="cartCount">0</span></button>
+        <button class="icon-btn menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero-wrap" id="home">
+      <div class="hero">
+        <div>
+          <div class="eyebrow"><i></i> Your neighbourhood pharmacy</div>
+          <h1>Better health starts with <span>better care.</span></h1>
+          <p class="hero-copy">Welcome to F&K Pharma — your convenient destination for healthcare essentials, personal care and everyday wellness products. Quality care, with your needs at heart.</p>
+          <div class="hero-ctas"><a class="btn btn-primary" href="#shop">Shop products <span>→</span></a><a class="btn btn-light" href="#contact">Visit our pharmacy</a></div>
+          <div class="hero-trust"><div class="trust-item">✓ Quality-focused care</div><div class="trust-item">✓ Friendly service</div><div class="trust-item">✓ Convenient shopping</div></div>
+        </div>
+        <div class="hero-art" aria-label="Illustration of pharmacy products">
+          <div class="hero-circle"><div class="medicine-illustration"><div class="bottle"></div><div class="pill-pack"></div></div></div>
+          <div class="floating-card float-one">Care you can count on<small>Here for your wellbeing</small></div>
+          <div class="floating-card float-two">F&K Pharma<small>Latena Road</small></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="features">
+      <div class="feature"><div class="feature-icon">✓</div><div><strong>Quality Products</strong><small>Carefully selected essentials</small></div></div>
+      <div class="feature"><div class="feature-icon">♡</div><div><strong>Customer Care</strong><small>Helpful, friendly support</small></div></div>
+      <div class="feature"><div class="feature-icon">⌖</div><div><strong>Convenient Location</strong><small>Find us on Latena Road</small></div></div>
+      <div class="feature"><div class="feature-icon">▣</div><div><strong>Easy Shopping</strong><small>Browse from any device</small></div></div>
+    </div>
+
+    <section id="categories">
+      <div class="section-head"><div><div class="section-kicker">Browse by category</div><h2>Shop what you need</h2><div class="section-sub">Explore our range of everyday health and wellness essentials.</div></div></div>
+      <div class="categories" id="categoryList">
+        <button class="category active" data-category="All"><div class="cat-icon">✚</div><strong>All Products</strong><small>Explore all</small></button>
+        <button class="category" data-category="Personal Care"><div class="cat-icon">🧴</div><strong>Personal Care</strong><small>Daily essentials</small></button>
+        <button class="category" data-category="Vitamins"><div class="cat-icon">🍊</div><strong>Vitamins</strong><small>Wellness range</small></button>
+        <button class="category" data-category="First Aid"><div class="cat-icon">🩹</div><strong>First Aid</strong><small>Care essentials</small></button>
+        <button class="category" data-category="Baby Care"><div class="cat-icon">🍼</div><strong>Baby Care</strong><small>For little ones</small></button>
+        <button class="category" data-category="Medical Supplies"><div class="cat-icon">🩺</div><strong>Medical Supplies</strong><small>Health equipment</small></button>
+      </div>
+    </section>
+
+    <section id="shop">
+      <div class="section-head"><div><div class="section-kicker">F&K Pharma store</div><h2>Popular products</h2><div class="section-sub">A sample catalogue — replace these items and prices with your actual stock.</div></div><a class="text-link" href="#contact">Need assistance? →</a></div>
+      <div class="shop-toolbar">
+        <div class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="Search products..." aria-label="Search products"></div>
+        <select class="sort-select" id="sortSelect" aria-label="Sort products"><option value="featured">Sort: Featured</option><option value="low">Price: Low to high</option><option value="high">Price: High to low</option></select>
+      </div>
+      <div class="products" id="productGrid"></div>
+    </section>
+
+    <div class="promo">
+      <div><div class="section-kicker">F&K Pharma • Latena Road</div><h2>Everyday wellness, made easier.</h2><p>Looking for a product or need help finding the right department? Contact our pharmacy team or visit us on Latena Road.</p><a class="btn" href="#contact">Get in touch <span>→</span></a></div>
+      <div class="promo-art">✚</div>
+    </div>
+
+    <section id="about">
+      <div class="about-grid">
+        <div class="about-panel"><div class="big-plus">✚</div><h2>Care at the centre of everything.</h2><p>At F&K Pharma, we believe access to dependable pharmacy services should feel simple, respectful and convenient.</p></div>
+        <div class="about-copy"><div class="section-kicker">About F&K Pharma</div><h2>Your health is our priority.</h2><p>F&K Pharma is a community-focused pharmacy located on Latena Road. We aim to make healthcare shopping straightforward by bringing essential pharmacy, personal care and wellness products together in one convenient place.</p><p>Our team is committed to helpful service and responsible care. For prescription medicines, please consult our qualified pharmacy professional and follow the directions provided.</p><div class="about-points"><div><span>✓</span> Helpful customer service</div><div><span>✓</span> Convenient location</div><div><span>✓</span> Health and wellness essentials</div><div><span>✓</span> Responsible pharmacy care</div></div></div>
+      </div>
+    </section>
+
+    <div class="contact" id="contact">
+      <div class="contact-inner">
+        <div><div class="section-kicker">Visit or contact us</div><h2>We’re here to help.</h2><p>Visit F&K Pharma on Latena Road or contact the pharmacy to confirm product availability, opening hours and service details.</p><a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&query=Latena+Road" target="_blank" rel="noopener">Find Latena Road ↗</a></div>
+        <div class="contact-card">
+          <div class="contact-row"><span>⌖</span><div><strong>Our location</strong><br><small>Latena Road, Kenya</small></div></div>
+          <div class="contact-row"><span>◷</span><div><strong>Opening hours</strong><br><small>Please contact us to confirm current hours.</small></div></div>
+          <div class="contact-row"><span>☎</span><div><strong>Phone / WhatsApp</strong><br><small>Add your official pharmacy number here.</small></div></div>
+          <div class="contact-row"><span>✉</span><div><strong>Email</strong><br><small>Add your official pharmacy email here.</small></div></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer><div class="footer-inner"><div><strong>F&K PHARMA</strong> <span>— Your Health, Our Priority.</span></div><span>© <span id="year"></span> F&K Pharma. All rights reserved.</span><span>Latena Road, Kenya</span></div></footer>
+
+  <div class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-label="Shopping cart">
+    <div class="cart-panel">
+      <div class="cart-head"><h3>Your shopping cart</h3><button class="close-cart" id="cartClose" aria-label="Close cart">×</button></div>
+      <div class="cart-items" id="cartItems"><div class="empty">Your cart is currently empty.</div></div>
+      <div class="cart-total"><div class="total-line"><span>Subtotal</span><span id="cartTotal">KSh 0</span></div><button class="btn btn-primary" style="width:100%" id="checkoutBtn">Continue to order</button><div class="cart-note">Demo storefront: checkout is not connected to a payment gateway or order-management system. Confirm medicine suitability with a qualified pharmacy professional.</div></div>
+    </div>
+  </div>
+  <div class="toast" id="toast">Added to cart</div>
+
+  <script>
+    const products = [
+      {id:1,name:"Daily Multivitamin",category:"Vitamins",desc:"Everyday nutritional supplement.",price:850,emoji:"🍊",tag:"Popular"},
+      {id:2,name:"Moisturising Lotion",category:"Personal Care",desc:"A simple addition to your skincare routine.",price:650,emoji:"🧴",tag:""},
+      {id:3,name:"First Aid Kit",category:"First Aid",desc:"A handy kit for basic first-aid needs.",price:1200,emoji:"🩹",tag:"Essential"},
+      {id:4,name:"Baby Care Essentials",category:"Baby Care",desc:"Everyday care products for babies.",price:950,emoji:"🍼",tag:""},
+      {id:5,name:"Digital Thermometer",category:"Medical Supplies",desc:"For convenient temperature checks.",price:500,emoji:"🌡️",tag:""},
+      {id:6,name:"Hand Sanitiser",category:"Personal Care",desc:"Convenient hand hygiene solution.",price:250,emoji:"🫧",tag:""},
+      {id:7,name:"Vitamin C",category:"Vitamins",desc:"Vitamin supplement; use as directed.",price:450,emoji:"🍋",tag:""},
+      {id:8,name:"Elastic Bandage",category:"First Aid",desc:"Support bandage for first-aid supplies.",price:300,emoji:"➰",tag:""}
+    ];
+    let activeCategory = "All";
+    let cart = [];
+    const money = n => "KSh " + n.toLocaleString("en-KE");
+    const grid = document.getElementById("productGrid");
+    function renderProducts() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      let shown = products.filter(p => (activeCategory === "All" || p.category === activeCategory) && (p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q)));
+      const sort = document.getElementById("sortSelect").value;
+      if (sort === "low") shown.sort((a,b)=>a.price-b.price);
+      if (sort === "high") shown.sort((a,b)=>b.price-a.price);
+      grid.innerHTML = shown.length ? shown.map(p => `
+        <article class="product">
+          <div class="product-visual"><span class="emoji">${p.emoji}</span>${p.tag ? `<span class="tag">${p.tag}</span>` : ""}</div>
+          <div class="product-info"><div class="product-category">${p.category}</div><h3>${p.name}</h3><div class="product-desc">${p.desc}</div>
+          <div class="product-bottom"><div class="price">${money(p.price)} <small>/ item</small></div><button class="add-btn" aria-label="Add ${p.name} to cart" onclick="addToCart(${p.id})">+</button></div></div>
+        </article>`).join("") : `<div class="empty">No products found. Try another search.</div>`;
+    }
+    function addToCart(id) {
+      const item = cart.find(x=>x.id===id);
+      if(item) item.qty++; else cart.push({...products.find(p=>p.id===id),qty:1});
+      updateCart(); showToast("Added to cart");
+    }
+    function updateCart() {
+      const count = cart.reduce((s,p)=>s+p.qty,0);
+      document.getElementById("cartCount").textContent = count;
+      document.getElementById("cartTotal").textContent = money(cart.reduce((s,p)=>s+p.price*p.qty,0));
+      document.getElementById("cartItems").innerHTML = cart.length ? cart.map(p=>`
+        <div class="cart-item"><div class="mini">${p.emoji}</div><div class="cart-item-info"><strong>${p.name}</strong><small>${money(p.price)} each</small></div>
+        <div class="qty"><button onclick="changeQty(${p.id},-1)" aria-label="Decrease quantity">−</button><b>${p.qty}</b><button onclick="changeQty(${p.id},1)" aria-label="Increase quantity">+</button></div></div>`).join("") : `<div class="empty">Your cart is currently empty.</div>`;
+    }
+    function changeQty(id,delta) { const p=cart.find(x=>x.id===id); if(!p)return; p.qty+=delta; if(p.qty<=0)cart=cart.filter(x=>x.id!==id); updateCart(); }
+    function showToast(msg) { const t=document.getElementById("toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(window.toastTimer); window.toastTimer=setTimeout(()=>t.classList.remove("show"),1900); }
+    document.querySelectorAll(".category").forEach(btn=>btn.addEventListener("click",()=>{
+      activeCategory=btn.dataset.category; document.querySelectorAll(".category").forEach(x=>x.classList.remove("active")); btn.classList.add("active"); renderProducts();
+      document.getElementById("shop").scrollIntoView({behavior:"smooth",block:"start"});
+    }));
+    document.getElementById("searchInput").addEventListener("input",renderProducts);
+    document.getElementById("sortSelect").addEventListener("change",renderProducts);
+    document.getElementById("cartOpen").addEventListener("click",()=>document.getElementById("cartDrawer").classList.add("open"));
+    document.getElementById("cartClose").addEventListener("click",()=>document.getElementById("cartDrawer").classList.remove("open"));
+    document.getElementById("cartDrawer").addEventListener("click",e=>{if(e.target.id==="cartDrawer")e.currentTarget.classList.remove("open")});
+    document.getElementById("menuBtn").addEventListener("click",()=>document.getElementById("navlinks").classList.toggle("show"));
+    document.querySelectorAll("#navlinks a").forEach(a=>a.addEventListener("click",()=>document.getElementById("navlinks").classList.remove("show")));
+    document.getElementById("checkoutBtn").addEventListener("click",()=>showToast(cart.length ? "Checkout needs a payment/order integration." : "Your cart is empty."));
+    document.getElementById("year").textContent=new Date().getFullYear();
+    renderProducts(); updateCart();
+  </script>
+</body>
+</html>
